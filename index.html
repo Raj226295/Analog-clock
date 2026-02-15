@@ -78,6 +78,65 @@
       transition: all 0.2s ease-out;
     }
 
+
+    .clock {
+  box-shadow: 0 0 60px rgba(41,255,8,0.3);
+  animation: pulse 3s infinite alternate;
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 40px rgba(41,255,8,0.2); }
+  to { box-shadow: 0 0 80px rgba(41,255,8,0.6); }
+}
+
+/* Center Dot */
+.clock::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #29ff08;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 15px #29ff08;
+}
+
+
+
+.clock {
+  --clock-size: 360px;
+  width: var(--clock-size);
+  height: var(--clock-size);
+  border-radius: 50%;
+  position: relative;
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 0 80px rgba(41,255,8,0.4);
+  transition: transform 0.4s ease;
+}
+
+
+
+/* Smooth second rotation */
+.seconds,
+.minutes {
+  transition: transform 0.4s cubic-bezier(.4,2,.3,1);
+}
+
+/* AM PM Style */
+.ampm {
+  position: absolute;
+  bottom: 40px;
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #29ff08;
+}
+
     .hour {
       font-size: 70px;
       font-weight: 900;
